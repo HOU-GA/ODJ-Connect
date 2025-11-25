@@ -1,0 +1,580 @@
+/* components/chat/ChatSidebar.css */
+
+/* Variables CSS */
+:root {
+  --sidebar-bg: #ffffff;
+  --sidebar-border: #e9ecef;
+  --sidebar-hover: #f8f9fa;
+  --sidebar-active: #e7f1ff;
+  --primary-color: #007bff;
+  --primary-hover: #0056b3;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --info-color: #17a2b8;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --text-muted: #adb5bd;
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --border-radius: 12px;
+  --border-radius-sm: 8px;
+  --transition: all 0.3s ease;
+}
+
+/* Container principal */
+.chat-sidebar {
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 320px;
+  box-shadow: var(--shadow);
+}
+
+/* En-tête de la sidebar */
+.sidebar-header {
+  background: linear-gradient(135deg, var(--sidebar-bg) 0%, #f8f9fa 100%);
+  border-bottom: 1px solid var(--sidebar-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.sidebar-header h5 {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+}
+
+/* Badge de notification */
+.sidebar-header .badge {
+  font-size: 0.75rem;
+  padding: 0.35em 0.65em;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Boutons d'action */
+.sidebar-header .btn {
+  border-radius: var(--border-radius-sm);
+  padding: 0.375rem 0.75rem;
+  font-weight: 500;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.sidebar-header .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+/* Champ de recherche */
+.sidebar-header .input-group {
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.sidebar-header .form-control {
+  border: 1px solid var(--sidebar-border);
+  border-right: none;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.sidebar-header .form-control:focus {
+  box-shadow: none;
+  border-color: var(--primary-color);
+}
+
+.sidebar-header .input-group:focus-within {
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Indicateur de statut vocal */
+.sidebar-header small {
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Liste des conversations */
+.conversations-list {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--sidebar-bg);
+}
+
+/* Scrollbar personnalisée */
+.conversations-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.conversations-list::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+.conversations-list::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 10px;
+}
+
+.conversations-list::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-hover);
+}
+
+/* Élément de conversation */
+.conversation-item {
+  border: none;
+  border-bottom: 1px solid var(--sidebar-border);
+  padding: 1rem 1.25rem;
+  transition: var(--transition);
+  position: relative;
+  cursor: pointer;
+  background: var(--sidebar-bg);
+}
+
+.conversation-item:hover {
+  background: var(--sidebar-hover) !important;
+  transform: translateX(5px);
+}
+
+.conversation-item.active {
+  background: var(--sidebar-active) !important;
+  border-left: 4px solid var(--primary-color);
+}
+
+.conversation-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--primary-color);
+}
+
+/* Conversation avec messages non lus */
+.conversation-unread {
+  background: linear-gradient(90deg, rgba(0, 123, 255, 0.05) 0%, transparent 100%) !important;
+  border-left: 4px solid var(--primary-color) !important;
+}
+
+.conversation-unread:hover {
+  background: linear-gradient(90deg, rgba(0, 123, 255, 0.1) 0%, var(--sidebar-hover) 100%) !important;
+}
+
+/* Avatar de conversation */
+.conversation-avatar {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.conversation-avatar img,
+.conversation-avatar > div {
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.conversation-item:hover .conversation-avatar img,
+.conversation-item:hover .conversation-avatar > div {
+  transform: scale(1.05);
+}
+
+/* Point indicateur de nouveaux messages */
+.conversation-avatar .bg-primary {
+  width: 12px !important;
+  height: 12px !important;
+  border: 2px solid var(--sidebar-bg);
+  animation: ping 1.5s ease-in-out infinite both;
+}
+
+@keyframes ping {
+  0% { transform: scale(0.8); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+  100% { transform: scale(0.8); opacity: 1; }
+}
+
+/* Contenu de la conversation */
+.conversation-content {
+  min-width: 0; /* Pour le truncate */
+}
+
+.conversation-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conversation-unread .conversation-name {
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+}
+
+.conversation-content small {
+  font-size: 0.8rem;
+}
+
+.conversation-preview {
+  font-size: 0.85rem !important;
+  line-height: 1.4 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0.5rem !important;
+}
+
+.conversation-unread .conversation-preview {
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+}
+
+/* Timestamp et badge */
+.conversation-content .text-end {
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+}
+
+.conversation-content .text-muted {
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.conversation-content .badge {
+  font-size: 0.7rem;
+  padding: 0.25em 0.5em;
+  margin-top: 0.25rem;
+  animation: bounce 0.5s ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 20%, 60%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-3px); }
+  80% { transform: translateY(-1px); }
+}
+
+/* État vide */
+.conversations-list .text-center {
+  padding: 3rem 2rem;
+  color: var(--text-muted);
+}
+
+.conversations-list .text-center p {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.conversations-list .text-center small {
+  font-size: 0.85rem;
+}
+
+/* Modal de nouvelle conversation */
+.modal-content {
+  border: none;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+  background: linear-gradient(135deg, var(--sidebar-bg) 0%, #f8f9fa 100%);
+  border-bottom: 1px solid var(--sidebar-border);
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  padding: 1.25rem 1.5rem;
+}
+
+.modal-title {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--sidebar-border);
+  padding: 1rem 1.5rem;
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+}
+
+/* Formulaire dans le modal */
+.form-label {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.form-select,
+.form-control {
+  border: 1px solid var(--sidebar-border);
+  border-radius: var(--border-radius-sm);
+  padding: 0.75rem 1rem;
+  transition: var(--transition);
+}
+
+.form-select:focus,
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Liste des utilisateurs dans le modal */
+.users-list {
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid var(--sidebar-border);
+  border-radius: var(--border-radius-sm);
+  padding: 0.75rem;
+  background: var(--sidebar-bg);
+}
+
+.users-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.users-list::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 10px;
+}
+
+/* Élément utilisateur */
+.users-list > div {
+  border-radius: var(--border-radius-sm);
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  transition: var(--transition);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.users-list > div:hover {
+  background: var(--sidebar-hover) !important;
+  border-color: var(--sidebar-border);
+  transform: translateX(3px);
+}
+
+.users-list > div.bg-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover)) !important;
+  border-color: var(--primary-color);
+  color: white;
+}
+
+/* Avatar utilisateur dans le modal */
+.user-avatar img,
+.user-avatar > div {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Checkbox et radio personnalisés */
+.form-check-input {
+  width: 1.1em;
+  height: 1.1em;
+  margin-top: 0.15em;
+}
+
+.form-check-input:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+/* Badge en ligne */
+.badge.bg-success {
+  font-size: 0.7rem;
+  padding: 0.25em 0.5em;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 5px rgba(40, 167, 69, 0.5); }
+  to { box-shadow: 0 0 10px rgba(40, 167, 69, 0.8); }
+}
+
+/* Alertes */
+.alert {
+  border: none;
+  border-radius: var(--border-radius-sm);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.alert-danger {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+  color: white;
+}
+
+/* Spinner */
+.spinner-border {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-width: 0.2em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .chat-sidebar {
+    min-width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--sidebar-border);
+  }
+  
+  .sidebar-header {
+    padding: 1rem;
+  }
+  
+  .sidebar-header h5 {
+    font-size: 1.1rem;
+  }
+  
+  .conversation-item {
+    padding: 0.875rem 1rem;
+  }
+  
+  .conversation-avatar img,
+  .conversation-avatar > div {
+    width: 45px !important;
+    height: 45px !important;
+  }
+  
+  .conversation-name {
+    font-size: 0.9rem;
+  }
+  
+  .conversation-preview {
+    font-size: 0.8rem !important;
+  }
+  
+  .modal-dialog {
+    margin: 1rem;
+  }
+  
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .sidebar-header .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+  }
+  
+  .sidebar-header .btn-group {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  
+  .conversation-item {
+    padding: 0.75rem;
+  }
+  
+  .conversation-avatar img,
+  .conversation-avatar > div {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  
+  .conversation-content .text-end {
+    display: none; /* Cache timestamp sur mobile très petit */
+  }
+  
+  .users-list {
+    max-height: 200px;
+  }
+}
+
+/* Animation d'entrée */
+.chat-sidebar {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Support mode sombre */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sidebar-bg: #1a1d23;
+    --sidebar-border: #2d3748;
+    --sidebar-hover: #2d3748;
+    --sidebar-active: #2c5282;
+    --text-primary: #e2e8f0;
+    --text-secondary: #a0aec0;
+    --text-muted: #718096;
+  }
+  
+  .modal-content {
+    background: var(--sidebar-bg);
+    color: var(--text-primary);
+  }
+  
+  .form-control,
+  .form-select {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: var(--text-primary);
+  }
+  
+  .form-control:focus,
+  .form-select:focus {
+    background: #2d3748;
+    color: var(--text-primary);
+  }
+}
+
+/* États de chargement */
+.conversation-item.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.conversation-item.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--primary-color);
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}

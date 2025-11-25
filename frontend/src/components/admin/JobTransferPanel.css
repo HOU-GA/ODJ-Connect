@@ -1,0 +1,276 @@
+.job-transfer-panel {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .transfer-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  
+  .transfer-header h2 {
+    margin: 0 0 10px 0;
+    font-size: 28px;
+  }
+  
+  .transfer-header p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 16px;
+  }
+  
+  .transfer-form {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+  }
+  
+  .form-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 2px solid #f0f0f0;
+    border-radius: 10px;
+    background: #fafafa;
+  }
+  
+  .form-section h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .form-section h3::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #667eea;
+    border-radius: 50%;
+  }
+  
+  .form-select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e1e5e9;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+    transition: all 0.3s ease;
+  }
+  
+  .form-select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+  
+  .user-info, .job-info {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    border-left: 4px solid #4CAF50;
+  }
+  
+  .user-info h4, .job-info h4 {
+    margin: 0 0 10px 0;
+    color: #333;
+  }
+  
+  .action-buttons {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+  }
+  
+  .btn {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .btn-check {
+    background: #ff9800;
+    color: white;
+  }
+  
+  .btn-check:hover:not(:disabled) {
+    background: #f57c00;
+    transform: translateY(-2px);
+  }
+  
+  .btn-transfer {
+    background: #4CAF50;
+    color: white;
+  }
+  
+  .btn-transfer:hover:not(:disabled) {
+    background: #45a049;
+    transform: translateY(-2px);
+  }
+  
+  .btn:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .conflicts-section {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  
+  .conflicts-section h3 {
+    color: #856404;
+    margin-bottom: 15px;
+  }
+  
+  .conflict-item {
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    border-left: 4px solid #ffc107;
+  }
+  
+  .conflict-user {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 4px;
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  
+  .result-section {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    border-radius: 8px;
+    padding: 25px;
+    margin: 20px 0;
+  }
+  
+  .result-section h3 {
+    color: #155724;
+    margin-bottom: 15px;
+  }
+  
+  .transfer-details {
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+  }
+  
+  .new-holder-info {
+    background: #e2f0ff;
+    padding: 15px;
+    border-radius: 6px;
+    margin-top: 15px;
+    border-left: 4px solid #2196F3;
+  }
+  
+  .activities-section {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+  
+  .activities-section h3 {
+    color: #333;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .activities-list {
+    display: grid;
+    gap: 15px;
+  }
+  
+  .activity-item {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+    transition: transform 0.2s ease;
+  }
+  
+  .activity-item:hover {
+    transform: translateX(5px);
+  }
+  
+  .activity-item strong {
+    color: #333;
+    display: block;
+    margin-bottom: 5px;
+  }
+  
+  .activity-item p {
+    margin: 5px 0;
+    color: #666;
+    font-size: 14px;
+  }
+  
+  .activity-item small {
+    color: #999;
+    font-size: 12px;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .job-transfer-panel {
+      padding: 10px;
+    }
+    
+    .transfer-header {
+      padding: 20px;
+    }
+    
+    .transfer-form {
+      padding: 20px;
+    }
+    
+    .action-buttons {
+      flex-direction: column;
+    }
+    
+    .btn {
+      min-width: auto;
+    }
+  }
+  
+  .loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s ease-in-out infinite;
+    margin-right: 10px;
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }

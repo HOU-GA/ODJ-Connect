@@ -1,0 +1,62 @@
+/*.App {
+  text-align: center;
+  min-height: 100vh;
+  min-width: 100vw;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  margin: 0;
+  padding: 0;
+}*/
+
+/* App.css - VERSION ULTIME */
+.App {
+  text-align: center;
+  min-height: 100vh;
+  min-width: 100vw;
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Container principal */
+.main-content-wrapper {
+  flex: 1 0 auto; /* Ne pas rétrécir */
+  display: flex;
+  flex-direction: column;
+  min-height: 1px; /* Permet la croissance */
+  position: relative;
+  z-index: 55;
+  width: 100%;
+}
+
+/* Footer fixe en bas */
+.footer-container {
+  flex-shrink: 0; /* Ne pas rétrécir */
+  width: 100%;
+  position: relative;
+  z-index: 50;
+}
+
+/* Pour toutes les pages */
+.page-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 140px);
+  width: 100%;
+  position: relative;
+}
+
+/* Correction pour le chat */
+.chat-wrapper {
+  height: calc(100vh - 120px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

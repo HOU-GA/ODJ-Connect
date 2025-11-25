@@ -1,0 +1,57 @@
+# =====================
+# BACKEND
+# =====================
+# Dependencies
+backend/node_modules/
+
+# Environment variables
+#backend/.env
+#backend/.env.*
+
+# Uploads and media files
+backend/uploads/
+
+# Logs
+backend/*.log
+
+# =====================
+# FRONTEND  
+# =====================
+# Dependencies
+frontend/node_modules/
+frontend/.pnp
+frontend/.pnp.js
+
+# Testing
+frontend/coverage/
+
+# Assets (si vous voulez les ignorer)
+frontend/src/assets/
+
+# Production builds
+frontend/build/
+
+# Environment variables
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# Logs
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# =====================
+# GÉNÉRAL / SYSTÈME
+# =====================
+.DS_Store
+.thumbsdb
+*.tmp
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

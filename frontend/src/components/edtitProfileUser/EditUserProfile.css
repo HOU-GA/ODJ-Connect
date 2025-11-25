@@ -1,0 +1,115 @@
+.edit-profile-container {
+    padding: 20px;
+    direction: rtl;
+  }
+  
+  .edit-profile-card {
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-radius: 10px;
+  }
+  
+  .edit-profile-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px 10px 0 0 !important;
+  }
+  
+  .edit-profile-header h2 {
+    margin: 0;
+    font-weight: 600;
+  }
+  
+  .edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  
+  .form-label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+  }
+  
+  .form-control, .form-select {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+  }
+  
+  .form-control:focus, .form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+  }
+
+
+  /******************************************/
+  
+/* Style pour le titre du formulaire d'identité */
+.title_form {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--gray-100) 0%, var(--bg-primary) 100%);
+  padding: 1rem 2rem;
+  margin: 1.5rem 0;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+/* Ligne décorative en haut */
+.title_form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), var(--info-color));
+  border-radius: 2px;
+}
+
+/* Effet au survol */
+.title_form:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Version pour mode sombre */
+[data-theme="dark"] .title_form {
+  background: linear-gradient(135deg, var(--gray-200) 0%, var(--bg-secondary) 100%);
+  border-color: var(--gray-300);
+  color: var(--text-white);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .title_form {
+    font-size: 1.3rem;
+    padding: 0.875rem 1.5rem;
+    margin: 1rem 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .title_form {
+    font-size: 1.2rem;
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+  }
+  
+  .title_form::before {
+    width: 60px;
+  }
+}

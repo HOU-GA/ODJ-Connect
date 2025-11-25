@@ -1,0 +1,155 @@
+.admin-transfer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  
+  .admin-transfer-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  
+  .admin-transfer-header h1 {
+    margin: 0 0 15px 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+  
+  .admin-transfer-header p {
+    margin: 0 0 20px 0;
+    font-size: 1.1rem;
+    opacity: 0.9;
+    line-height: 1.6;
+  }
+  
+  .transfer-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+  }
+  
+  .stat-item {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 1rem;
+    backdrop-filter: blur(10px);
+  }
+  
+  .stat-item strong {
+    font-size: 1.2rem;
+    margin-right: 5px;
+  }
+  
+  /* Styles pour les états de chargement */
+  .admin-transfer-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+  }
+  
+  .transfer-spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  .admin-transfer-loading p {
+    font-size: 1.2rem;
+    color: #666;
+  }
+  
+  /* Styles pour les états d'erreur */
+  .admin-transfer-error {
+    text-align: center;
+    padding: 60px 20px;
+    background: #ffeaa7;
+    border-radius: 15px;
+    margin: 20px;
+  }
+  
+  .admin-transfer-error h3 {
+    color: #e74c3c;
+    margin-bottom: 15px;
+  }
+  
+  .admin-transfer-error p {
+    color: #d63031;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+  }
+  
+  .retry-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .retry-btn:hover {
+    background: #c0392b;
+  }
+  
+  /* Styles pour les états vides */
+  .admin-transfer-empty {
+    text-align: center;
+    padding: 60px 20px;
+    background: #dfe6e9;
+    border-radius: 15px;
+    margin: 20px;
+  }
+  
+  .admin-transfer-empty h3 {
+    color: #2d3436;
+    margin-bottom: 15px;
+  }
+  
+  .admin-transfer-empty p {
+    color: #636e72;
+    font-size: 1.1rem;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .admin-transfer-container {
+      padding: 10px;
+    }
+    
+    .admin-transfer-header {
+      padding: 20px;
+    }
+    
+    .admin-transfer-header h1 {
+      font-size: 2rem;
+    }
+    
+    .transfer-stats {
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .stat-item {
+      padding: 8px 15px;
+    }
+  }

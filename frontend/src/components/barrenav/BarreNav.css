@@ -1,0 +1,583 @@
+
+/******************************Prop 2 ok*************************/
+/* components/barrenav/BarreNav.css */
+
+.navbar-modern {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(45deg, #3498db, #2ecc71, #e74c3c, #f39c12);
+  border-image-slice: 1;
+  padding: 0.5rem 0;
+  backdrop-filter: blur(15px);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1030;
+  height: 65px;
+  min-height: 65px;
+}
+
+.navbar-modern.navbar-scrolled {
+  padding: 0.3rem 0;
+  background: linear-gradient(135deg, rgba(44, 62, 80, 0.98) 0%, rgba(52, 73, 94, 0.98) 100%) !important;
+  backdrop-filter: blur(25px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
+  height: 55px;
+  min-height: 55px;
+}
+
+
+.navbar-scrolled + .navbar-spacer {
+  height: 55px;
+}
+
+/* Brand styling compact */
+.navbar-brand-custom {
+  font-weight: 900;
+  font-size: 1.6rem;
+  background: linear-gradient(45deg, #3498db, #2ecc71, #e74c3c, #f39c12);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-right: 1rem;
+}
+
+.odj-text {
+  font-size: 1.8rem;
+  background: linear-gradient(45deg, #3498db, #2ecc71);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.connect-text {
+  font-size: 1.1rem;
+  background: linear-gradient(45deg, #e74c3c, #f39c12);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 1px;
+}
+
+.brand-underline {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(45deg, #3498db, #2ecc71);
+  transition: width 0.3s ease;
+  border-radius: 1px;
+}
+
+.navbar-brand-custom:hover .brand-underline {
+  width: 100%;
+}
+
+.navbar-brand-custom:hover {
+  transform: scale(1.03) translateY(-1px);
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 8px rgba(52, 152, 219, 0.4);
+  }
+  to {
+    text-shadow: 0 0 15px rgba(52, 152, 219, 0.7), 0 0 20px rgba(46, 204, 113, 0.5);
+  }
+}
+
+/* Custom toggle button */
+.navbar-toggler-custom {
+  border: none;
+  background: transparent;
+  padding: 0.3rem;
+  position: relative;
+  width: 26px;
+  height: 20px;
+}
+
+.navbar-toggler-custom span {
+  display: block;
+  height: 2.2px;
+  width: 100%;
+  background: linear-gradient(45deg, #3498db, #2ecc71);
+  margin: 3.5px 0;
+  transition: all 0.3s ease;
+  border-radius: 1px;
+}
+
+.navbar-toggler-custom[aria-expanded="true"] span:nth-child(1) {
+  transform: rotate(45deg) translate(4px, 4px);
+}
+
+.navbar-toggler-custom[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-toggler-custom[aria-expanded="true"] span:nth-child(3) {
+  transform: rotate(-45deg) translate(4px, -4px);
+}
+
+/* Navigation links - COMPACT DESIGN */
+.nav-link-custom {
+  font-weight: 600;
+  margin: 0 0.15rem;
+  padding: 0.45rem 0.9rem !important;
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  color: #ecf0f1 !important;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  min-height: 36px;
+}
+
+.nav-icon {
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.nav-text {
+  transition: all 0.2s ease;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.nav-link-custom::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(52, 152, 219, 0.9), rgba(46, 204, 113, 0.9));
+  transition: left 0.3s ease;
+  z-index: -1;
+  border-radius: 16px;
+}
+
+.nav-link-custom:hover::before {
+  left: 0;
+}
+
+.nav-link-custom:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+  color: white !important;
+}
+
+.nav-link-custom:hover .nav-icon {
+  transform: scale(1.1) rotate(3deg);
+}
+
+.nav-link-custom.active {
+  background: linear-gradient(45deg, #e74c3c, #c0392b);
+  box-shadow: 0 3px 10px rgba(231, 76, 60, 0.5);
+  transform: translateY(-1px);
+}
+
+.nav-link-custom.active .nav-icon {
+  animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+  0%, 20%, 60%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-2px);
+  }
+  80% {
+    transform: translateY(-1px);
+  }
+}
+
+/* Logout link special styling */
+.logout-link:hover {
+  background: linear-gradient(45deg, #e74c3c, #c0392b) !important;
+}
+
+/* Notification badges */
+.notification-badge {
+  font-size: 0.55rem;
+  font-weight: bold;
+  min-width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.2px solid #2c3e50;
+  animation: pulse 2s infinite;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.nav-link-custom:hover .notification-badge {
+  transform: scale(1.1);
+  border-color: transparent;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.2);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+  }
+}
+
+/* Tooltip customization */
+.tooltip {
+  font-size: 0.7rem;
+}
+
+.tooltip .tooltip-inner {
+  background: linear-gradient(45deg, #2c3e50, #34495e);
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+}
+
+/* ==================== MENU DÉROULANT AMÉLIORÉ ==================== */
+.nav-dropdown-custom .dropdown-toggle {
+  color: #fff !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 0.45rem 0.8rem !important;
+  margin: 0 0.15rem;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  display: flex !important;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  min-height: 36px;
+}
+
+.nav-dropdown-custom .dropdown-toggle::after {
+  margin-right: 6px;
+  margin-left: 0;
+  font-size: 0.7rem;
+  transition: transform 0.3s ease;
+}
+
+.nav-dropdown-custom.show .dropdown-toggle::after {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-custom .dropdown-toggle:hover {
+  background: linear-gradient(45deg, rgba(155, 89, 182, 0.9), rgba(142, 68, 173, 0.9)) !important;
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 4px 12px rgba(155, 89, 182, 0.4);
+}
+
+.nav-dropdown-custom .dropdown-menu {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  backdrop-filter: blur(20px);
+  min-width: 180px;
+  margin-top: 8px !important;
+  padding: 0.3rem 0;
+  animation: slideDown 0.25s ease;
+  right: 0;
+  left: auto !important;
+}
+
+.dropdown-item-custom {
+  color: #ecf0f1 !important;
+  padding: 0.6rem 1rem !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  margin: 0.1rem 0.3rem;
+  border-radius: 8px;
+  width: auto;
+}
+
+.dropdown-item-custom:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item-custom:hover {
+  background: linear-gradient(45deg, rgba(52, 152, 219, 0.4), rgba(46, 204, 113, 0.3)) !important;
+  color: #fff !important;
+  transform: translateX(-3px);
+  box-shadow: 0 3px 8px rgba(52, 152, 219, 0.3);
+}
+
+.dropdown-item-custom.active {
+  background: linear-gradient(45deg, rgba(231, 76, 60, 0.4), rgba(192, 57, 43, 0.3)) !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.dropdown-item-custom i {
+  font-size: 0.85rem;
+  width: 16px;
+  text-align: center;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Container adjustments for better spacing */
+.navbar > .container {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.navbar-nav {
+  gap: 0.1rem;
+}
+
+/* Responsive design */
+@media (max-width: 1199.98px) {
+  .nav-link-custom {
+    padding: 0.4rem 0.8rem !important;
+    font-size: 0.8rem;
+  }
+  
+  .nav-dropdown-custom .dropdown-toggle {
+    padding: 0.4rem 0.7rem !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .navbar-modern {
+    height: 60px;
+  }
+  
+  .navbar-spacer {
+    height: 60px;
+  }
+  
+  .navbar-brand-custom {
+    font-size: 1.4rem;
+  }
+  
+  .odj-text {
+    font-size: 1.6rem;
+  }
+  
+  .connect-text {
+    font-size: 1rem;
+  }
+  
+  .nav-link-custom {
+    padding: 0.5rem 1rem !important;
+    margin: 0.1rem 0;
+    justify-content: flex-start;
+    font-size: 0.85rem;
+  }
+  
+  .navbar-nav {
+    padding: 0.5rem 0;
+    gap: 0.2rem;
+  }
+  
+  .nav-dropdown-custom .dropdown-menu {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    margin-top: 0 !important;
+    padding-left: 1rem;
+  }
+  
+  .dropdown-item-custom {
+    margin: 0.1rem 0;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .navbar-modern {
+    height: 55px;
+    padding: 0.4rem 0;
+  }
+  
+  .navbar-spacer {
+    height: 55px;
+  }
+  
+  .navbar-brand-custom {
+    font-size: 1.3rem;
+    gap: 0.2rem;
+  }
+  
+  .odj-text {
+    font-size: 1.4rem;
+  }
+  
+  .connect-text {
+    font-size: 0.9rem;
+  }
+  
+  .nav-text {
+    font-size: 0.8rem;
+  }
+  
+  .nav-icon {
+    font-size: 0.8rem;
+  }
+}
+
+/* Loading animation for brand */
+@keyframes brandFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+.navbar-brand-custom {
+  animation: brandFloat 4s ease-in-out infinite;
+}
+
+/* Ripple effect for nav links */
+.nav-link-custom {
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-link-custom .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  transform: scale(0);
+  animation: ripple 0.5s linear;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Smooth transitions for all interactive elements */
+.navbar * {
+  transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Ensure proper alignment in the nav */
+.ms-auto {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+/* Fix for dropdown alignment in RTL */
+.nav-dropdown-custom .dropdown-menu[data-bs-popper] {
+  right: 0 !important;
+  left: auto !important;
+}
+
+
+/***********Ajout pour gallery*********************/
+
+/* Ajouter ces styles à la fin du fichier BarreNav.css */
+
+/* Badge "جديد" pour les nouveaux services */
+.new-badge {
+  font-size: 0.6rem;
+  padding: 0.2rem 0.4rem;
+  animation: pulse-new 2s infinite;
+}
+
+@keyframes pulse-new {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 5px rgba(40, 167, 69, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+  }
+}
+
+/* Amélioration des éléments du dropdown */
+.dropdown-item-custom {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  margin: 0.1rem 0.5rem;
+  width: auto;
+}
+
+.dropdown-item-custom:hover {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white !important;
+  transform: translateX(-5px);
+}
+
+.dropdown-item-custom.active {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white !important;
+}
+
+/* Icônes dans le dropdown */
+.dropdown-item-custom i {
+  width: 20px;
+  text-align: center;
+}
+
+/* Animation pour le nouveau service */
+@keyframes highlight-new {
+  0% {
+    background: rgba(40, 167, 69, 0.1);
+  }
+  50% {
+    background: rgba(40, 167, 69, 0.3);
+  }
+  100% {
+    background: rgba(40, 167, 69, 0.1);
+  }
+}
+
+.dropdown-item-custom:first-child {
+  animation: highlight-new 3s ease-in-out;
+  border-left: 3px solid #28a745;
+}

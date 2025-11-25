@@ -1,0 +1,46 @@
+/* Améliorations pour LibraryForm - RTL */
+.modal-header {
+    direction: rtl;
+    text-align: right;
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: white;
+    border-radius: 12px 12px 0 0;
+}
+
+.modal-title {
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.modal-body {
+    direction: rtl;
+    text-align: right;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    padding: 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+.modal-footer {
+    direction: rtl;
+    border-top: 1px solid #e9ecef;
+}
+
+/* Correction pour les selects dans le formulaire */
+.form-select {
+    background-position: left 0.75rem center;
+}
